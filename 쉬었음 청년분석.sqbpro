@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:\Users\alice\OneDrive\바탕 화면\쉬었음 청년 분석.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="713"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="경제활동참가율" custom_title="0" dock_id="1" table="4,21:main경제활동참가율"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000015700ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">SELECT연도,경제활동참가율
+FROM 경제활동참가율
+ORDER BY 연도;
+
+SELECT a.연도, a.합계, b.쉬었음인구,
+ROUND(CAST(b.쉬었음인구 AS REAL)
+/ a.합계 * 100,2) AS 비율
+FROM 연령별경제활동인구 a
+JOIN 청년쉬었음인구 b
+ON a.연도 = b.연도;
+
+
+SELECT 연도,유형,연령층,인원수
+FROM 연령별쉬었음이유;</sql><current_tab id="0"/></tab_sql></sqlb_project>
